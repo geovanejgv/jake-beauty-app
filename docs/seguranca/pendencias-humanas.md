@@ -137,7 +137,12 @@ Responsável padrão: administradora do estúdio (dona das contas Supabase, Verc
 52. **Contas de IA e retenção (IAD-01, IAD-02, IAD-05).** Orientar a equipe a usar conta de **API** do provedor (não a assinatura do app de conversa), conferir nos termos de cada provedor se o conteúdo é usado para treinamento e por quanto tempo é retido, e registrar a data da conferência. O histórico técnico pode ter alergias (dado de saúde, LGPD art. 11): preferir conta com retenção zero ou plano empresarial; no Gemini, só projeto com faturamento ativo.
 53. **Contrato e privacidade (IAD-06, IAD-07, LGP).** Política de privacidade e termos com os salões devem citar o uso opcional de IA, os provedores possíveis (Anthropic, OpenAI, Google) e a transferência internacional (LGPD, arts. 33 a 36). Avaliar se o consentimento da cliente (`clients.lgpd_consent`) deve cobrir esse envio.
 54. **Plano e custo.** A IA está liberada para todas as pessoas ativas de qualquer plano, com a conta e o custo de cada uma no provedor (cota de 40 usos por dia). Decidir se fica só no plano Premium; se sim, o agente acrescenta a trava no banco e na função.
-55. **Domínio próprio.** Quando houver domínio próprio, incluí-lo também em `ORIGENS_PERMITIDAS` da função `ia` (CORS), como na `admin-usuarios` (item 39).
+55. **Domínio próprio `controladiva.com.br` (comprado em 2026-12).** O código não precisa mudar (os links usam o endereço aberto no navegador e a CSP não lista o domínio do portal). O conector da Vercel desta sessão não enxerga o projeto `studio-labeli-app`, então os passos ficam no painel:
+   - Vercel, projeto do portal, Settings, Domains: adicionar `controladiva.com.br` (principal, Production) e `www.controladiva.com.br` (redirecionando para o principal).
+   - Registro.br, domínio, DNS: usar os registros que a Vercel mostrar (em geral `A` em `@` e `CNAME` em `www`). Esperar a Vercel marcar "Valid Configuration" e emitir o HTTPS.
+   - Supabase, Authentication, URL Configuration: Site URL = `https://controladiva.com.br`; Redirect URLs = `https://controladiva.com.br/auth/callback` (manter o `vercel.app` até todos migrarem). Exige "autorizo" (regra 8).
+   - Segredo `ORIGENS_PERMITIDAS` = `https://controladiva.com.br,https://www.controladiva.com.br` nas Edge Functions `admin-usuarios` e `ia` (item 39). Exige "autorizo" (regra 8).
+   - Google Cloud, Google Auth Platform, Branding: incluir `controladiva.com.br` em Domínios autorizados e verificar no Google Search Console (item 39). O URI de redirecionamento do OAuth continua o do Supabase.
 
 ## Agenda com horários simultâneos
 
